@@ -1,13 +1,10 @@
 onReady(() => {
+    const pending = document.querySelector("#pending")
+    // The id of the state field has a prefix on some pages, so the template names it.
+    const stateField = document.getElementById(pending.dataset.stateField)
     const updatePendingVisibility = () => {
-        if (document.querySelector("#id_state").value) {
-            document.querySelector("#pending").classList.remove("d-none")
-        } else {
-            document.querySelector("#pending").classList.add("d-none")
-        }
+        pending.classList.toggle("d-none", !stateField.value)
     }
-    document
-        .querySelector("#id_state")
-        .addEventListener("change", updatePendingVisibility)
+    stateField.addEventListener("change", updatePendingVisibility)
     updatePendingVisibility()
 })

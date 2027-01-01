@@ -9,7 +9,7 @@
 
 {% block scripts %}
     {% compress js %}
-        <script src="{% static "orga/js/submission_filter.js" %}"></script>
+        <script defer src="{% static 'orga/js/submission_filter.js' %}"></script>
     {% endcompress %}
 {% endblock scripts %}
 
@@ -32,7 +32,7 @@
         {% endif %}
     </div>
 
-    {% include "orga/includes/review_filter_form.html" %}
+    {% include 'orga/includes/submission_filter_form.html' %}
 
     <div data-ajax-results-region>
     <form method="post">
