@@ -79,3 +79,9 @@
   } else {
     boot()
   }
+
+  // The bundle starts the editors only once, when it loads. Fields that an AJAX
+  // filter adds later need another start; init() skips fields that have an editor.
+  document.addEventListener('eventyay:ajax-results-replaced', () => {
+    window.eventyayTiptap?.init()
+  })
